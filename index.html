@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estructura Oficial - Plataforma Web Hackatón Creativo 2026</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter para legibilidad premium -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome para iconos limpios -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            navy: '#0B192C',
+                            dark: '#1E2022',
+                            teal: '#1F8A70',
+                            accent: '#FFB84C',
+                            purple: '#6C4AB6',
+                            highlight: '#FD4556',
+                        }
+                    },
+                    boxShadow: {
+                        'neon-teal': '0 0 15px rgba(31, 138, 112, 0.4)',
+                        'neon-accent': '0 0 15px rgba(255, 184, 76, 0.4)',
+                        'neon-purple': '0 0 15px rgba(108, 74, 182, 0.4)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0B192C;
+            color: #F1F6F9;
+        }
+        /* Personalización de la barra de desplazamiento */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0B192C;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1F8A70;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #FFB84C;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between selection:bg-teal-500 selection:text-white">
+
+    <!-- Header / Navbar Principal -->
+    <header class="border-b border-gray-800 bg-brand-navy/90 backdrop-blur sticky top-0 z-50 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                <div class="flex items-center space-x-4">
+                    <!-- Contenedor del Logo con Fallback de Emergencia -->
+                    <div class="relative flex items-center">
+                        <img src="Recurso%201.png" 
+                             alt="Logo Hackatón Creativo" 
+                             class="h-12 sm:h-14 w-auto object-contain"
+                             onerror="this.onerror=null; this.src='Recurso 1.png'; this.onerror=function(){ this.style.display='none'; document.getElementById('logo-fallback').classList.remove('hidden'); }">
+                        
+                        <!-- Logotipo SVG premium autogenerado si el archivo local falla -->
+                        <div id="logo-fallback" class="hidden flex items-center gap-2">
+                            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-teal via-brand-purple to-brand-accent p-[2px] shadow-neon-teal">
+                                <div class="w-full h-full bg-brand-navy rounded-[10px] flex items-center justify-center">
+                                    <i class="fa-solid fa-lightbulb text-brand-accent text-base animate-pulse"></i>
+                                </div>
+                            </div>
+                            <span class="text-sm font-black tracking-wider uppercase text-transparent bg-clip-text bg-gradient-to-r from-brand-teal to-brand-accent">
+                                Hackatón <span class="text-brand-purple">Creativo</span>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="border-l border-gray-800 pl-4">
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-brand-accent block">Plataforma Web Oficial</span>
+                        <h1 class="text-lg sm:text-xl font-extrabold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-white via-slate-100 to-brand-teal">
+                            Hackatón Creativo 2026
+                        </h1>
+                    </div>
+                </div>
+                <!-- Avales Institucionales -->
+                <div class="flex flex-wrap items-center gap-2 sm:gap-3 text-xs text-gray-400">
+                    <span class="font-medium">Con el aval oficial de:</span>
+                    <span class="px-2.5 py-1 rounded-full bg-slate-800/80 border border-gray-700 font-bold text-slate-300 hover:border-brand-teal transition-all">ORAS-CONHU</span>
+                    <span class="px-2.5 py-1 rounded-full bg-slate-800/80 border border-gray-700 font-bold text-slate-300 hover:border-brand-purple transition-all">UNFPA</span>
+                    <span class="px-2.5 py-1 rounded-full bg-slate-800/80 border border-gray-700 font-bold text-slate-300 hover:border-brand-accent transition-all">OPS / OMS</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <main class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full">
+        <section class="mb-12 text-center md:text-left relative rounded-3xl p-6 sm:p-10 overflow-hidden bg-gradient-to-br from-slate-900/80 to-brand-navy border border-gray-800">
+            <!-- Capa de decorado de fondo -->
+            <div class="absolute -right-20 -top-20 w-80 h-80 bg-brand-teal/10 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="absolute -left-20 -bottom-20 w-80 h-80 bg-brand-purple/10 rounded-full blur-3xl pointer-events-none"></div>
+
+            <div class="max-w-3xl">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-brand-teal/10 text-brand-teal border border-brand-teal/20 mb-4">
+                    <span class="w-2 h-2 rounded-full bg-brand-teal animate-pulse"></span> Ecosistema Creativo Activo
+                </span>
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black mb-4 leading-tight">
+                    Tu portal estratégico de <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-teal via-brand-accent to-brand-purple">creación e innovación digital</span>
+                </h2>
+                <p class="text-slate-400 text-sm sm:text-base md:text-lg mb-6 leading-relaxed">
+                    La interfaz de nuestra web está dividida estratégicamente en dos grandes zonas de navegación rápida para guiar tu proceso creativo: la <span class="text-white font-medium">Zona Superior</span> (para alimentar el cerebro con rigor técnico) y la <span class="text-white font-medium">Zona Central</span> (un kit directo para el diseño y producción de tus paquetes digitales).
+                </p>
+                <div class="flex flex-wrap gap-4 justify-center md:justify-start">
+                    <a href="#zona-superior" class="px-5 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 font-semibold text-sm transition-all flex items-center gap-2">
+                        <i class="fa-solid fa-layer-group text-brand-teal"></i> Rigor Técnico
+                    </a>
+                    <a href="#zona-central" class="px-5 py-3 rounded-xl bg-gradient-to-r from-brand-teal to-emerald-600 hover:shadow-neon-teal font-semibold text-sm transition-all flex items-center gap-2">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i> Kit de Creación
+                    </a>
+                    <a href="#workspace" class="px-5 py-3 rounded-xl bg-brand-purple hover:bg-opacity-90 hover:shadow-neon-purple font-semibold text-sm transition-all flex items-center gap-2">
+                        <i class="fa-solid fa-code-fork"></i> Generador de Prompts IA
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ZONA SUPERIOR: Rigor Técnico y Gestión de Datos -->
+        <section id="zona-superior" class="mb-12 scroll-mt-24">
+            <div class="flex items-center gap-3 mb-6">
+                <span class="flex items-center justify-center w-10 h-10 rounded-xl bg-brand-teal/10 text-brand-teal text-lg border border-brand-teal/20 font-bold">🗂️</span>
+                <div>
+                    <h3 class="text-xl sm:text-2xl font-bold">Zona Superior: Rigor Técnico y Gestión de Datos</h3>
+                    <p class="text-xs sm:text-sm text-slate-400">Esta sección alimenta el cerebro de los participantes antes de que empiecen a diseñar.</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- BOTÓN 1: Cerebro de Datos -->
+                <div class="group relative bg-gradient-to-b from-slate-900 to-slate-950 p-6 rounded-2xl border border-gray-800 hover:border-brand-teal transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="p-3 bg-brand-teal/10 text-brand-teal rounded-xl group-hover:bg-brand-teal group-hover:text-slate-950 transition-all duration-300">
+                                <i class="fa-solid fa-brain text-xl"></i>
+                            </span>
+                            <span class="text-xs font-semibold px-2 py-1 rounded bg-slate-800 text-slate-300 uppercase tracking-wider">NotebookLM</span>
+                        </div>
+                        <h4 class="text-lg font-bold mb-2 group-hover:text-brand-teal transition-colors">BOTÓN 1: Cerebro de Datos</h4>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-6">
+                            Consulta estadísticas, marcos normativos oficiales y el <strong class="text-slate-200">PLANEA 2025-2030</strong> analizados por Inteligencia Artificial para fundamentar técnicamente tus piezas de contenido.
+                        </p>
+                    </div>
+                    <a href="https://notebooklm.google.com/notebook/6dbdf244-0a94-4c32-b492-d9be86b3a80a?authuser=1" target="_blank" class="w-full py-3 px-4 rounded-xl bg-brand-teal text-slate-950 font-bold text-sm text-center transition-all duration-300 group-hover:bg-brand-teal/90 group-hover:shadow-neon-teal flex items-center justify-center gap-2">
+                        Acceder al Cerebro de Datos <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    </a>
+                </div>
+
+                <!-- BOTÓN 2: Manual de Prompting y Glosario Amigable -->
+                <div class="group relative bg-gradient-to-b from-slate-900 to-slate-950 p-6 rounded-2xl border border-gray-800 hover:border-brand-purple transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="p-3 bg-brand-purple/10 text-brand-purple rounded-xl group-hover:bg-brand-purple group-hover:text-white transition-all duration-300">
+                                <i class="fa-solid fa-book-open text-xl"></i>
+                            </span>
+                            <span class="text-xs font-semibold px-2 py-1 rounded bg-slate-800 text-slate-300 uppercase tracking-wider">Documentación</span>
+                        </div>
+                        <h4 class="text-lg font-bold mb-2 group-hover:text-brand-purple transition-colors">BOTÓN 2: Manual de Prompting y Glosario Amigable</h4>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-6">
+                            Aprende a interrogar a la IA de manera ágil y descubre cómo traducir la terminología técnica compleja a un lenguaje amigable y sumamente juvenil.
+                        </p>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <a href="https://docs.google.com/document/d/1CPBEoV0gY4AY9RTG5Af7VWre2mty8NA1/edit?usp=drive_link&ouid=106561508761492644286&rtpof=true&sd=true" target="_blank" class="py-2.5 px-3 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-100 font-semibold text-xs text-center border border-slate-700 transition-all flex items-center justify-center gap-1.5">
+                            <i class="fa-solid fa-file-word text-blue-400"></i> Manual Prompting IA
+                        </a>
+                        <a href="https://docs.google.com/document/d/1Q1fH2qrWBmCaeFbI5XwFnGg_iuvnje9a/edit?usp=drive_link&ouid=106561508761492644286&rtpof=true&sd=true" target="_blank" class="py-2.5 px-3 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-100 font-semibold text-xs text-center border border-slate-700 transition-all flex items-center justify-center gap-1.5">
+                            <i class="fa-solid fa-file-alt text-brand-teal"></i> Glosario Amigable
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ZONA CENTRAL: Kit para Creación de Paquetes Digitales -->
+        <section id="zona-central" class="mb-16 scroll-mt-24">
+            <hr class="border-slate-800 mb-12">
+            <div class="flex items-center gap-3 mb-6">
+                <span class="flex items-center justify-center w-10 h-10 rounded-xl bg-brand-accent/10 text-brand-accent text-lg border border-brand-accent/20 font-bold">🎨</span>
+                <div>
+                    <h3 class="text-xl sm:text-2xl font-bold">Zona Central: Kit para Creación de Paquetes Digitales</h3>
+                    <p class="text-xs sm:text-sm text-slate-400">Cuatro pilares optimizados con ganchos de lectura rápida para guiar tu inicio creativo.</p>
+                </div>
+            </div>
+
+            <!-- Grid de 4 Botones de Creación -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                
+                <!-- BOTÓN PRINCIPAL 1 -->
+                <div class="group flex flex-col justify-between bg-slate-900/60 hover:bg-slate-900 border border-slate-800 hover:border-brand-teal/50 rounded-2xl p-5 transition-all duration-300">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="w-10 h-10 flex items-center justify-center rounded-lg bg-emerald-500/10 text-emerald-400 text-lg group-hover:bg-emerald-500 group-hover:text-slate-950 transition-all">
+                                <i class="fa-solid fa-circle-check"></i>
+                            </span>
+                            <span class="text-[10px] uppercase font-bold text-slate-500 tracking-wider">Criterios</span>
+                        </div>
+                        <h5 class="text-base font-bold mb-2 group-hover:text-emerald-400 transition-colors">1. Criterios de Elaboración</h5>
+                        <p class="text-slate-400 text-xs leading-relaxed mb-4">
+                            Conoce los estándares de calidad, enfoque de derechos humanos y salvaguardas obligatorias para blindar legal y éticamente tus piezas.
+                        </p>
+                    </div>
+                    <a href="https://docs.google.com/document/d/1BBwsfXtoH-x11bWS4Pf9LsZP2lC9Axv1/edit?usp=drive_link&ouid=106561508761492644286&rtpof=true&sd=true" target="_blank" class="py-2.5 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-center border border-slate-700 hover:border-brand-teal/40 transition-all flex items-center justify-center gap-1.5">
+                        Ver Criterios Técnicos <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    </a>
+                </div>
+
+                <!-- BOTÓN PRINCIPAL 2 -->
+                <div class="group flex flex-col justify-between bg-slate-900/60 hover:bg-slate-900 border border-slate-800 hover:border-brand-purple/50 rounded-2xl p-5 transition-all duration-300">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="w-10 h-10 flex items-center justify-center rounded-lg bg-brand-purple/10 text-brand-purple text-lg group-hover:bg-brand-purple group-hover:text-white transition-all">
+                                <i class="fa-solid fa-comment-dots"></i>
+                            </span>
+                            <span class="text-[10px] uppercase font-bold text-slate-500 tracking-wider">Narrativa</span>
+                        </div>
+                        <h5 class="text-base font-bold mb-2 group-hover:text-brand-purple transition-colors">2. Guía Narrativa de Mensajes</h5>
+                        <p class="text-slate-400 text-xs leading-relaxed mb-4">
+                            Descubre exactamente qué decir y cómo adaptar perfectamente el tono según tu público estratégico: Políticos, Familias o Pares.
+                        </p>
+                    </div>
+                    <a href="https://docs.google.com/document/d/1WUGvj7ukNBnyBoSpKWnTrRD1rx39YDN-/edit?usp=drive_link&ouid=106561508761492644286&rtpof=true&sd=true" target="_blank" class="py-2.5 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-center border border-slate-700 hover:border-brand-purple/40 transition-all flex items-center justify-center gap-1.5">
+                        Abrir Guía Narrativa <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    </a>
+                </div>
+
+                <!-- BOTÓN PRINCIPAL 3 -->
+                <div class="group flex flex-col justify-between bg-slate-900/60 hover:bg-slate-900 border border-slate-800 hover:border-brand-accent/50 rounded-2xl p-5 transition-all duration-300">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="w-10 h-10 flex items-center justify-center rounded-lg bg-brand-accent/10 text-brand-accent text-lg group-hover:bg-brand-accent group-hover:text-slate-950 transition-all">
+                                <i class="fa-solid fa-toolbox"></i>
+                            </span>
+                            <span class="text-[10px] uppercase font-bold text-slate-500 tracking-wider">Herramientas</span>
+                        </div>
+                        <h5 class="text-base font-bold mb-2 group-hover:text-brand-accent transition-colors">3. Banco Tecnológico</h5>
+                        <p class="text-slate-400 text-xs leading-relaxed mb-4">
+                            Accede de forma directa a plataformas de diseño premium, edición avanzada de video y excelentes recursos multimedia libres de derechos de autor.
+                        </p>
+                    </div>
+                    <a href="https://docs.google.com/spreadsheets/d/1S1I3mOAIXmXGaX3VMu4H8l9yvL01GqyXlFdCVHkF2ws/edit?usp=sharing" target="_blank" class="py-2.5 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-center border border-slate-700 hover:border-brand-accent/40 transition-all flex items-center justify-center gap-1.5">
+                        Explorar Banco de Herramientas <i class="fa-solid fa-table"></i>
+                    </a>
+                </div>
+
+                <!-- BOTÓN PRINCIPAL 4 -->
+                <div class="group flex flex-col justify-between bg-slate-900/60 hover:bg-slate-900 border border-slate-800 hover:border-pink-500/50 rounded-2xl p-5 transition-all duration-300">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="w-10 h-10 flex items-center justify-center rounded-lg bg-pink-500/10 text-pink-400 text-lg group-hover:bg-pink-500 group-hover:text-slate-950 transition-all">
+                                <i class="fa-solid fa-palette"></i>
+                            </span>
+                            <span class="text-[10px] uppercase font-bold text-slate-500 tracking-wider">Marca</span>
+                        </div>
+                        <h5 class="text-base font-bold mb-2 group-hover:text-pink-400 transition-colors">4. Kit de Marca Oficial</h5>
+                        <p class="text-slate-400 text-xs leading-relaxed mb-4">
+                            Descarga la línea gráfica institucional completa, logos oficiales, paletas de colores y tipografías autorizadas por los aliados.
+                        </p>
+                    </div>
+                    <a href="https://drive.google.com/drive/folders/1VqHSmmXoK0-h_YF37c3Bzl_R6l2uM1QW?usp=drive_link" target="_blank" class="py-2.5 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-center border border-slate-700 hover:border-pink-500/40 transition-all flex items-center justify-center gap-1.5">
+                        Descargar Kit de Marca <i class="fa-solid fa-download"></i>
+                    </a>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- SECCIÓN 3: Espacio de Trabajo Interactivo de Soporte (WORKSPACE) -->
+        <section id="workspace" class="scroll-mt-24 border border-gray-800 rounded-3xl bg-slate-950/80 backdrop-blur overflow-hidden mb-12 shadow-2xl">
+            <div class="bg-gradient-to-r from-slate-900 via-brand-navy to-slate-900 p-6 border-b border-gray-800">
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                    <div class="flex items-center gap-3">
+                        <div class="p-2.5 rounded-lg bg-brand-teal/10 text-brand-teal">
+                            <i class="fa-solid fa-laptop-code text-xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-bold">Espacio de Trabajo Interactivo</h3>
+                            <p class="text-xs text-slate-400">Encuentra herramientas interactivas basadas en los lineamientos oficiales para agilizar tu diseño.</p>
+                        </div>
+                    </div>
+                    <!-- Workspace Tabs Selector -->
+                    <div class="flex flex-wrap gap-1.5 bg-slate-950 p-1 rounded-xl border border-slate-800">
+                        <button onclick="switchTab('prompts')" id="tab-prompts" class="tab-btn px-4 py-2 rounded-lg text-xs font-bold transition-all bg-brand-teal text-slate-950 shadow-sm">
+                            🎯 Generador de Prompts
+                        </button>
+                        <button onclick="switchTab('criterios')" id="tab-criterios" class="tab-btn px-4 py-2 rounded-lg text-xs font-bold transition-all text-slate-400 hover:text-white">
+                            📋 Criterios Técnicos
+                        </button>
+                        <button onclick="switchTab('narrativa')" id="tab-narrativa" class="tab-btn px-4 py-2 rounded-lg text-xs font-bold transition-all text-slate-400 hover:text-white">
+                            💬 Mensajes Segmentados
+                        </button>
+                        <button onclick="switchTab('glosario')" id="tab-glosario" class="tab-btn px-4 py-2 rounded-lg text-xs font-bold transition-all text-slate-400 hover:text-white">
+                            📖 Glosario Amigable
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CONTENIDOS DE LAS PESTAÑAS (TAB CONTENTS) -->
+            <div class="p-6">
+                
+                <!-- PESTAÑA 1: Generador de Prompts IA -->
+                <div id="content-prompts" class="tab-content block">
+                    <div class="mb-6">
+                        <h4 class="text-base font-bold text-white mb-1">Generador de Prompts Inteligente para NotebookLM</h4>
+                        <p class="text-xs text-slate-400">Selecciona tu país, la temática prioritaria del PLANEA 2025-2030 y tu público objetivo. Generamos instantáneamente la instrucción exacta que debes copiar y pegar para alimentar el Cerebro de Datos.</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+                        <!-- Selector de País -->
+                        <div>
+                            <label class="block text-xs font-bold text-brand-teal uppercase tracking-wider mb-2">1. Selecciona tu País</label>
+                            <select id="prompt-country" onchange="generatePrompt()" class="w-full bg-slate-900 border border-slate-800 rounded-xl px-4 py-3 text-sm text-slate-100 focus:outline-none focus:border-brand-teal focus:ring-1 focus:ring-brand-teal">
+                                <option value="Bolivia" selected>Bolivia 🇧🇴</option>
+                                <option value="Chile">Chile 🇨🇱</option>
+                                <option value="Colombia">Colombia 🇨🇴</option>
+                                <option value="Ecuador">Ecuador 🇪🇨</option>
+                                <option value="Perú">Perú 🇵🇪</option>
+                                <option value="Venezuela">Venezuela 🇻🇪</option>
+                            </select>
+                        </div>
+
+                        <!-- Selector de Temática -->
+                        <div>
+                            <label class="block text-xs font-bold text-brand-purple uppercase tracking-wider mb-2">2. Temática PLANEA</label>
+                            <select id="prompt-theme" onchange="generatePrompt()" class="w-full bg-slate-900 border border-slate-800 rounded-xl px-4 py-3 text-sm text-slate-100 focus:outline-none focus:border-brand-purple focus:ring-1 focus:ring-brand-purple">
+                                <option value="1" selected>T1: Educación Sexual Integral (ESI) y Proyecto de Vida</option>
+                                <option value="2">T2: Prevención de Violencias y Embarazo Infantil</option>
+                                <option value="3">T3: Acceso y Calidad a los Servicios de SSR</option>
+                                <option value="4">T4: Nuevas Masculinidades y Corresponsabilidad</option>
+                                <option value="5">T5: Salud Mental en la Adolescencia</option>
+                                <option value="6">T6: Determinantes Sociales y Enfoque Intercultural</option>
+                                <option value="7">T7: Marco Legal y Buenas Prácticas de Interrupción del Embarazo</option>
+                            </select>
+                        </div>
+
+                        <!-- Selector de Público -->
+                        <div>
+                            <label class="block text-xs font-bold text-brand-accent uppercase tracking-wider mb-2">3. Público / Audiencia</label>
+                            <select id="prompt-audience" onchange="generatePrompt()" class="w-full bg-slate-900 border border-slate-800 rounded-xl px-4 py-3 text-sm text-slate-100 focus:outline-none focus:border-brand-accent focus:ring-1 focus:ring-brand-accent">
+                                <option value="politicos" selected>Políticos 🏛️ (Incidencia)</option>
+                                <option value="familias">Familias 🏠 (Prevención)</option>
+                                <option value="pares">Pares 👥 (Autonomía / Jóvenes)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Prompt Result Box -->
+                    <div class="relative bg-slate-900 border border-slate-800 rounded-2xl p-5 overflow-hidden">
+                        <div class="flex items-center justify-between mb-3 border-b border-slate-800/80 pb-3">
+                            <span class="text-xs font-semibold text-slate-400 flex items-center gap-1.5">
+                                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-ping"></span> Prompt optimizado y listo para copiar
+                            </span>
+                            <button onclick="copyGeneratedPrompt()" class="px-3.5 py-1.5 rounded-lg bg-brand-teal text-slate-950 font-bold text-xs hover:bg-brand-teal/90 hover:shadow-neon-teal transition-all flex items-center gap-1">
+                                <i class="fa-solid fa-copy"></i> Copiar Prompt
+                            </button>
+                        </div>
+                        <div class="relative max-h-48 overflow-y-auto">
+                            <pre id="prompt-output" class="whitespace-pre-wrap text-sm text-slate-200 font-mono leading-relaxed select-all">Generando tu prompt personalizado...</pre>
+                        </div>
+                    </div>
+
+                    <!-- Sub-nota de ayuda -->
+                    <div class="mt-4 p-4 rounded-xl bg-slate-900/50 border border-slate-800/80 flex items-start gap-3">
+                        <i class="fa-solid fa-circle-info text-brand-accent mt-0.5"></i>
+                        <p class="text-xs text-slate-400">
+                            <strong class="text-slate-300">Consejo útil:</strong> Copia esta instrucción, accede al <a href="https://notebooklm.google.com/notebook/6dbdf244-0a94-4c32-b492-d9be86b3a80a?authuser=1" target="_blank" class="text-brand-teal underline">Cerebro de Datos (NotebookLM)</a>, pégala en el chat de NotebookLM y obtendrás argumentos sólidos adaptados a tu país para fundamentar tus productos digitales.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- PESTAÑA 2: Criterios para la Elaboración de Productos -->
+                <div id="content-criterios" class="tab-content hidden">
+                    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
+                        <div>
+                            <h4 class="text-base font-bold text-white mb-1">Criterios Técnicos para la Elaboración de Productos</h4>
+                            <p class="text-xs text-slate-400">El marco normativo que establece los estándares de calidad, rigor metodológico y salvaguardas obligatorias.</p>
+                        </div>
+                        <!-- Buscador de Criterios -->
+                        <div class="relative w-full sm:w-72">
+                            <input type="text" id="search-criteria" onkeyup="filterCriteria()" placeholder="Buscar criterio o dimensión..." class="w-full bg-slate-900 border border-slate-800 rounded-xl pl-9 pr-4 py-2 text-xs focus:outline-none focus:border-brand-teal">
+                            <i class="fa-solid fa-magnifying-glass absolute left-3 top-3 text-slate-500 text-xs"></i>
+                        </div>
+                    </div>
+
+                    <!-- Vista Tabla de Criterios (Responsiva) -->
+                    <div class="overflow-x-auto rounded-xl border border-slate-800 bg-slate-950">
+                        <table class="w-full text-left text-xs border-collapse">
+                            <thead>
+                                <tr class="bg-slate-900 text-slate-300 border-b border-slate-800 uppercase tracking-wider text-[10px] font-bold">
+                                    <th class="p-4 w-1/12">Dimensión</th>
+                                    <th class="p-4 w-2/12">Criterio</th>
+                                    <th class="p-4 w-3/12">Descripción Técnica</th>
+                                    <th class="p-4 w-2/12 text-blue-400">🏛️ Políticos</th>
+                                    <th class="p-4 w-2/12 text-green-400">🏠 Familias</th>
+                                    <th class="p-4 w-2/12 text-yellow-500">👥 Pares</th>
+                                </tr>
+                            </thead>
+                            <tbody id="criteria-rows" class="divide-y divide-slate-800/50">
+                                <!-- Criterio 1 -->
+                                <tr class="criteria-item hover:bg-slate-900/30 transition-colors">
+                                    <td class="p-4 font-bold text-slate-400">Rigor Metodológico</td>
+                                    <td class="p-4 font-bold text-slate-200">Fuentes oficiales y confiables</td>
+                                    <td class="p-4 text-slate-400">Usar exclusivamente datos del PLANEA 2025-2030, UNFPA, OPS/OMS, ORAS-CONHU, ministerios de salud y el Cerebro de Datos (NotebookLM).</td>
+                                    <td class="p-4 text-slate-300 bg-blue-950/10">Citar retorno de inversión, costos de omisión y marcos de DD.HH. (CEPAL, Banco Mundial)</td>
+                                    <td class="p-4 text-slate-300 bg-green-950/10">Presentar cifras de embarazo adolescente por país de forma clara, visual y contextualizada.</td>
+                                    <td class="p-4 text-slate-300 bg-yellow-950/10">Mostrar datos actuales con diseño atractivo: barras, mapas, infografías animadas.</td>
+                                </tr>
+                                <!-- Criterio 2 -->
+                                <tr class="criteria-item hover:bg-slate-900/30 transition-colors">
+                                    <td class="p-4 font-bold text-slate-400">Rigor Metodológico</td>
+                                    <td class="p-4 font-bold text-slate-200">Transparencia metodológica</td>
+                                    <td class="p-4 text-slate-400">Especificar palabras clave, base de datos (Cerebro de Datos PLANEA) y período de corte. Mencionar si se usó IA (NotebookLM)</td>
+                                    <td class="p-4 text-slate-300 bg-blue-950/10">Incluir ficha metodológica o anexo técnico indicando el proceso de análisis de datos.</td>
+                                    <td class="p-4 text-slate-300 bg-green-950/10">Mencionar la fuente al final del producto (ej. “Datos: PLANEA).</td>
+                                    <td class="p-4 text-slate-300 bg-yellow-950/10">Indicar Contenido elaborado con apoyo de NotebookLM, Cerebro de Datos oficiales</td>
+                                </tr>
+                                <!-- Criterio 3 -->
+                                <tr class="criteria-item hover:bg-slate-900/30 transition-colors">
+                                    <td class="p-4 font-bold text-slate-400">Rigor Metodológico</td>
+                                    <td class="p-4 font-bold text-slate-200">Presentación cuantitativa</td>
+                                    <td class="p-4 text-slate-400">Expresar hallazgos en porcentajes, tasas y números absolutos verificables del Plan Andino.</td>
+                                    <td class="p-4 text-slate-300 bg-blue-950/10">“El 18% de las adolescentes andinas inicia la maternidad antes de los 18 años” (ORAS-CONHU, 2023)</td>
+                                    <td class="p-4 text-slate-300 bg-green-950/10">1 de cada 5 adolescentes en nuestra región queda embarazada antes de terminar el colegio</td>
+                                    <td class="p-4 text-slate-300 bg-yellow-950/10">¿Sabías que en la región andina la tasa de fecundidad adolescente es de 51.2 por mil? 😟</td>
+                                </tr>
+                                <!-- Criterio 4 -->
+                                <tr class="criteria-item hover:bg-slate-900/30 transition-colors">
+                                    <td class="p-4 font-bold text-slate-400">Enfoque Temático</td>
+                                    <td class="p-4 font-bold text-slate-200">Selección de eje prioritario</td>
+                                    <td class="p-4 text-slate-400">Cada equipo elige uno o más ejes del PLANEA 2025-2030 (ESI, violencias, SSR, masculinidades, salud mental, determinantes, marco legal).</td>
+                                    <td class="p-4 text-slate-300 bg-blue-950/10">Articular el eje con los ODS 3, 5 y 10 y con la obligación estatal de “Cero Tolerancia” al embarazo en menores de 15 años.</td>
+                                    <td class="p-4 text-slate-300 bg-green-950/10">Conectar el eje con situaciones cotidianas del hogar: hablar de ESI, identificar violencias, apoyar la salud mental.</td>
+                                    <td class="p-4 text-slate-300 bg-yellow-950/10">Vincular el eje con experiencias reales de adolescentes: consentimiento, autocuidado, proyecto de vida.</td>
+                                </tr>
+                                <!-- Criterio 5 -->
+                                <tr class="criteria-item hover:bg-slate-900/30 transition-colors">
+                                    <td class="p-4 font-bold text-slate-400">Enfoque Temático</td>
+                                    <td class="p-4 font-bold text-slate-200">Identificación de enfoques transversales</td>
+                                    <td class="p-4 text-slate-400">Señalar explícitamente si el producto incorpora enfoque de derechos, género, interculturalidad e interseccionalidad.</td>
+                                    <td class="p-4 text-slate-300 bg-blue-950/10">Evidenciar brechas de equidad: datos desagregados por sexo, etnia y área geográfica.</td>
+                                    <td class="p-4 text-slate-300 bg-green-950/10">Visibilizar la diversidad de familias y contextos culturales andinos (rurales, indígenas, migrantes).</td>
+                                    <td class="p-4 text-slate-300 bg-yellow-950/10">Usar lenguaje y estética que representen la diversidad real de adolescentes de los 6 países (cuerpos, etnias, identidades).</td>
+                                </tr>
+                                <!-- Criterio 6 -->
+                                <tr class="criteria-item hover:bg-slate-900/30 transition-colors">
+                                    <td class="p-4 font-bold text-slate-400">Enfoque Temático</td>
+                                    <td class="p-4 font-bold text-slate-200">Pertinencia cultural y territorial</td>
+                                    <td class="p-4 text-slate-400">Adaptar mensajes a contextos rurales, indígenas, afrodescendientes y urbano-marginales de Bolivia, Chile, Colombia, Ecuador, Perú y Venezuela.</td>
+                                    <td class="p-4 text-slate-300 bg-blue-950/10">Incluir referencias a compromisos regionales como el Plan Andino y la Política Andina de PEA.</td>
+                                    <td class="p-4 text-slate-300 bg-green-950/10">Usar ejemplos y referencias culturales reconocibles para las familias andinas.</td>
+                                    <td class="p-4 text-slate-300 bg-yellow-950/10">Incorporar expresiones, música, jerga o formatos digitales populares en cada país (TikTok, WhatsApp).</td>
+                                </tr>
+                                <!-- Criterio 7 -->
+                                <tr class="criteria-item hover:bg-slate-900/30 transition-colors">
+                                    <td class="p-4 font-bold text-slate-400">Calidad Comunicacional</td>
+                                    <td class="p-4 font-bold text-slate-200">Claridad y accesibilidad del lenguaje</td>
+                                    <td class="p-4 text-slate-400">Lenguaje comprensible, libre de tecnicismos innecesarios, sin perder rigor. Nivel máximo supuesto: secundaria.</td>
+                                    <td class="p-4 text-slate-300 bg-blue-950/10">Traducir indicadores técnicos a impacto social: “Cada año adicional de educación reduce X% el riesgo”.</td>
+                                    <td class="p-4 text-slate-300 bg-green-950/10">Evitar términos médicos sin explicación. Usar frases cortas y directas: “Hablar de sexualidad en casa protege”.</td>
+                                    <td class="p-4 text-slate-300 bg-yellow-950/10">Usar el lenguaje natural de adolescentes: empático, directo y sin paternalismos.</td>
+                                </tr>
+                                <!-- Criterio 8 -->
+                                <tr class="criteria-item hover:bg-slate-900/30 transition-colors">
+                                    <td class="p-4 font-bold text-slate-400">Calidad Comunicacional</td>
+                                    <td class="p-4 font-bold text-slate-200">Formatos en tendencia</td>
+                                    <td class="p-4 text-slate-400">Adaptar el producto al formato y dimensiones actuales de la plataforma elegida (TikTok, Instagram, Facebook).</td>
+                                    <td class="p-4 text-slate-300 bg-blue-950/10">Video de 60-90 segundos con datos clave y llamado a la acción política.</td>
+                                    <td class="p-4 text-slate-300 bg-green-950/10">Carrusel de IG/Facebook (5-8 slides) o video corto ≤60 seg con subtítulos.</td>
+                                    <td class="p-4 text-slate-300 bg-yellow-950/10">Reels verticales (9:16), carruseles o pódcast breve (3-5 min) según la plataforma.</td>
+                                </tr>
+                                <!-- Criterio 9 -->
+                                <tr class="criteria-item hover:bg-slate-900/30 transition-colors">
+                                    <td class="p-4 font-bold text-slate-400">Calidad Comunicacional</td>
+                                    <td class="p-4 font-bold text-slate-200">Declaración de autoría</td>
+                                    <td class="p-4 text-slate-400">Incluir pie institucional que identifique a los autores, el aval de ORAS-CONHU/UNFPA/OPS y el carácter educativo.</td>
+                                    <td class="p-4 text-slate-300 bg-blue-950/10">“Producto elaborado por adolescentes prosumidores en el marco de la Hackatón ORAS-CONHU / UNFPA / OPS”.</td>
+                                    <td class="p-4 text-slate-300 bg-green-950/10">“Contenido educativo creado por adolescentes andinos. No reemplaza la orientación profesional”.</td>
+                                    <td class="p-4 text-slate-300 bg-yellow-950/10">Hecho por jóvenes para jóvenes 🌎 Hackatón Creativo 2026</td>
+                                </tr>
+                                <!-- Criterio 10 -->
+                                <tr class="criteria-item hover:bg-slate-900/30 transition-colors">
+                                    <td class="p-4 font-bold text-slate-400">Autonomía y Salvaguarda</td>
+                                    <td class="p-4 font-bold text-slate-200">Autonomía y Derechos (DSDR)</td>
+                                    <td class="p-4 text-slate-400">El mensaje promueve la toma de decisiones informada, libre y autónoma sobre salud sexual y reproductiva.</td>
+                                    <td class="p-4 text-slate-300 bg-blue-950/10">Argumentar el retorno de inversión en servicios amigables y educación integral.</td>
+                                    <td class="p-4 text-slate-300 bg-green-950/10">“Hablar de sexualidad en casa previene; no incita. La confianza empodera a tu hijo/a”.</td>
+                                    <td class="p-4 text-slate-300 bg-yellow-950/10">Tu cuerpo, tus derechos. Infórmate, decide sin presión y accede a servicios confidenciales.</td>
+                                </tr>
+                                <!-- Criterio 11 -->
+                                <tr class="criteria-item hover:bg-slate-900/30 transition-colors">
+                                    <td class="p-4 font-bold text-slate-400">Autonomía y Salvaguarda</td>
+                                    <td class="p-4 font-bold text-slate-200">Salvaguarda y Protección de NNA</td>
+                                    <td class="p-4 text-slate-400">Las imágenes de personas menores de 18 años requieren consentimiento informado firmado por padres y asentimiento del adolescente.</td>
+                                    <td class="p-4 text-slate-300 bg-blue-950/10">Asegurar que el material visual cuenta con derechos de uso y no expone datos de menores.</td>
+                                    <td class="p-4 text-slate-300 bg-green-950/10">Usar ilustraciones o avatares en lugar de fotos reales de menores no identificados.</td>
+                                    <td class="p-4 text-slate-300 bg-yellow-950/10">Solo usar fotos/videos propios con consentimiento. Nunca imágenes de redes sin permiso.</td>
+                                </tr>
+                                <!-- Criterio 12 -->
+                                <tr class="criteria-item hover:bg-slate-900/30 transition-colors">
+                                    <td class="p-4 font-bold text-slate-400">Autonomía y Salvaguarda</td>
+                                    <td class="p-4 font-bold text-slate-200">Protección contra violencia digital</td>
+                                    <td class="p-4 text-slate-400">Evitar contenido que estigmatice, revictimice o exponga a adolescentes. Se aplicará el protocolo de salvaguarda.</td>
+                                    <td class="p-4 text-slate-300 bg-blue-950/10">Incluir llamado a marcos normativos de protección (Convención de los Derechos del Niño).</td>
+                                    <td class="p-4 text-slate-300 bg-green-950/10">Incluir mensaje de denuncia: “Si ves que una adolescente necesita ayuda, comunícate con la línea oficial de tu país”.</td>
+                                    <td class="p-4 text-slate-300 bg-yellow-950/10">Recordatorio visible: “Si necesitas apoyo, aquí hay servicios confidenciales para ti 💙 [QR]”</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- PESTAÑA 3: Guía Narrativa de Mensajes Segmentados -->
+                <div id="content-narrativa" class="tab-content hidden">
+                    <div class="mb-6">
+                        <h4 class="text-base font-bold text-white mb-1">Guía Narrativa de Mensajes Segmentados</h4>
+                        <p class="text-xs text-slate-400">Un manual que detalla qué decir y el tono ideal de acuerdo con cada público objetivo prioritario.</p>
+                    </div>
+
+                    <!-- Pestañas secundarias de Temáticas para la Guía Narrativa -->
+                    <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-1.5 mb-6">
+                        <button onclick="switchNarrativeTheme(1)" id="narrative-t1" class="narrative-tab-btn py-2 px-1 rounded-lg text-[10px] font-bold border transition-all bg-brand-purple text-white border-brand-purple">ESI y Vida</button>
+                        <button onclick="switchNarrativeTheme(2)" id="narrative-t2" class="narrative-tab-btn py-2 px-1 rounded-lg text-[10px] font-bold border transition-all bg-slate-900 text-slate-400 border-slate-800 hover:text-white">Violencias</button>
+                        <button onclick="switchNarrativeTheme(3)" id="narrative-t3" class="narrative-tab-btn py-2 px-1 rounded-lg text-[10px] font-bold border transition-all bg-slate-900 text-slate-400 border-slate-800 hover:text-white">Servicios SSR</button>
+                        <button onclick="switchNarrativeTheme(4)" id="narrative-t4" class="narrative-tab-btn py-2 px-1 rounded-lg text-[10px] font-bold border transition-all bg-slate-900 text-slate-400 border-slate-800 hover:text-white">Masculinidades</button>
+                        <button onclick="switchNarrativeTheme(5)" id="narrative-t5" class="narrative-tab-btn py-2 px-1 rounded-lg text-[10px] font-bold border transition-all bg-slate-900 text-slate-400 border-slate-800 hover:text-white">Salud Mental</button>
+                        <button onclick="switchNarrativeTheme(6)" id="narrative-t6" class="narrative-tab-btn py-2 px-1 rounded-lg text-[10px] font-bold border transition-all bg-slate-900 text-slate-400 border-slate-800 hover:text-white">Intercultural</button>
+                        <button onclick="switchNarrativeTheme(7)" id="narrative-t7" class="narrative-tab-btn py-2 px-1 rounded-lg text-[10px] font-bold border transition-all bg-slate-900 text-slate-400 border-slate-800 hover:text-white">Marco Legal</button>
+                    </div>
+
+                    <!-- Mensajes según la Temática Seleccionada -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6" id="narrative-cards-container">
+                        <!-- Las tarjetas se generarán dinámicamente con JS para mantener limpieza y flexibilidad -->
+                    </div>
+                </div>
+
+                <!-- PESTAÑA 4: Glosario Técnico Amigable -->
+                <div id="content-glosario" class="tab-content hidden">
+                    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
+                        <div>
+                            <h4 class="text-base font-bold text-white mb-1">Glosario Técnico Traducido</h4>
+                            <p class="text-xs text-slate-400">Traduce conceptos complejos de salud y normativas a definiciones súper comprensibles para adolescentes.</p>
+                        </div>
+                        <!-- Buscador del Glosario -->
+                        <div class="relative w-full sm:w-72">
+                            <input type="text" id="search-glosario" onkeyup="filterGlosario()" placeholder="Buscar término..." class="w-full bg-slate-900 border border-slate-800 rounded-xl pl-9 pr-4 py-2 text-xs focus:outline-none focus:border-brand-teal">
+                            <i class="fa-solid fa-magnifying-glass absolute left-3 top-3 text-slate-500 text-xs"></i>
+                        </div>
+                    </div>
+
+                    <!-- Grid del Glosario -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 max-h-[500px] overflow-y-auto pr-2" id="glosario-container">
+                        <!-- Generado dinámicamente por JS -->
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer de la Web -->
+    <footer class="bg-slate-950 border-t border-slate-900 py-10 text-xs text-slate-500">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
+                <div>
+                    <div class="flex items-center space-x-2 mb-3">
+                        <span class="w-2.5 h-2.5 rounded-full bg-brand-teal"></span>
+                        <h6 class="font-bold text-sm text-slate-300">Hackatón Creativo 2026</h6>
+                    </div>
+                    <p class="text-slate-400 leading-relaxed">
+                        Un espacio co-creado para adolescentes y jóvenes andinos prosumidores para la prevención y reducción del embarazo en la adolescencia.
+                    </p>
+                </div>
+                <div>
+                    <h6 class="font-bold text-sm text-slate-300 mb-3 uppercase tracking-wider text-xs">Recursos Legales y Ética</h6>
+                    <ul class="space-y-2 text-slate-400">
+                        <li>• Licencia Atribución-No Comercial 4.0 (CC BY-NC 4.0)</li>
+                        <li>• Protocolos obligatorios de salvaguarda y protección de NNA</li>
+                        <li>• Uso exclusivo de recursos audiovisuales libres de regalías</li>
+                    </ul>
+                </div>
+                <div>
+                    <h6 class="font-bold text-sm text-slate-300 mb-3 uppercase tracking-wider text-xs">Contacto y Canales</h6>
+                    <p class="text-slate-400 mb-2">Canal de ayuda técnica y denuncia de la salvaguarda digital activo 24/7 para todos los equipos.</p>
+                </div>
+            </div>
+            
+            <div class="border-t border-slate-900 pt-6 flex flex-col sm:flex-row justify-between items-center gap-4 text-center sm:text-left">
+                <p>© 2026 Hackatón Regional del Plan Andino (PLANEA). Todos los derechos de autoría moral corresponden a los adolescentes creadores.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Notification (Libre de alerts molestos) -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 transition-all duration-300 bg-brand-navy border border-brand-teal/80 px-5 py-3 rounded-xl shadow-neon-teal flex items-center gap-2.5 max-w-sm">
+        <i class="fa-solid fa-circle-check text-brand-teal text-lg"></i>
+        <p class="text-xs text-white font-medium" id="toast-message">Texto copiado con éxito</p>
+    </div>
+
+    <!-- Scripts de Interactividad y Datos -->
+    <script>
+        // --- 1. BASE DE DATOS DE PROMPTS SEGÚN LA TEMÁTICA Y AUDIENCIA ---
+        const promptsDatabase = {
+            1: { // ESI
+                politicos: "“Extrae del PLANEA y los documentos del UNFPA datos que demuestren el impacto de la Educación Sexual Integral en la reducción del embarazo adolescente en [PAIS]. Dame un resumen con cifras de costo-beneficio y un argumento basado en derechos para usar en un video de incidencia de 60 segundos dirigido a decisores políticos.”",
+                familias: "“Proporciona consejos basados en evidencia sobre cómo madres, padres y cuidadores pueden hablar de sexualidad y proyecto de vida con sus hijos adolescentes, respetando los enfoques interculturales de [PAIS]. Quiero un lenguaje cálido, sin tecnicismos, listo para una infografía familiar.”",
+                pares: "“Dame estadísticas actualizadas del PLANEA sobre el porcentaje de adolescentes que no reciben ESI en la región andina y en [PAIS] y cómo eso afecta sus decisiones. Redacta un guion breve para un reel de TikTok que empodere a adolescentes a exigir ESI, usando un tono cercano y juvenil.”"
+            },
+            2: { // Violencias
+                politicos: "“Busca en el Plan Andino las metas de “Cero Tolerancia” al embarazo en menores de 15 años y las brechas de implementación en [PAIS]. Genera un llamado de acción política de 90 segundos que cite el marco de derechos humanos y el costo de la inacción.”",
+                familias: "“Lista las señales de alerta de violencia sexual en niñas y adolescentes que aparecen en los documentos oficiales de [PAIS]. Convierte esa lista en un mensaje preventivo para una cuña radial de 30 segundos dirigida a familias, con un tono empático y protector.”",
+                pares: "“Identifica en el PLANEA y los datos de violencia de los países andinos (incluyendo [PAIS]) los principales canales de denuncia y protección para adolescentes. Redacta un carrusel de Instagram de 5 slides que explique de forma sencilla qué hacer si tú o una amiga viven violencia sexual.”"
+            },
+            3: { // SSR
+                politicos: "“Extrae del PLANEA y las evaluaciones de UNFPA las brechas de acceso a métodos anticonceptivos modernos para adolescentes en [PAIS]. Construye un argumento de costo-beneficio que demuestre por qué invertir en servicios amigables, interculturales y gratuitos es una decisión inteligente.”",
+                familias: "“Señala, en lenguaje simple, qué es un servicio de salud amigable para adolescentes en [PAIS] y cómo una familia puede apoyar a su hija o hijo a acceder sin miedo. Dame un texto base para un video corto de WhatsApp.”",
+                pares: "“Lista los métodos anticonceptivos de larga duración y de emergencia disponibles para adolescentes según la normativa de [PAIS]. Con esa información, redacta un podcast de 3 minutos en formato conversacional que oriente sin tabúes.”"
+            },
+            4: { // Masculinidades
+                politicos: "“¿Qué dice el PLANEA y los informes de la OPS/OMS y UNFPA sobre la importancia de involucrar a varones adolescentes en la prevención del embarazo? Elabora un argumento que vincule nuevas masculidades con reducción de violencia y embarazo no planificado, listo para un pitch de política para [PAIS].”",
+                familias: "“Genera consejos prácticos, basados en los documentos oficiales, para criar hijos varones corresponsables en [PAIS], que cuestionen roles de género y participen en el cuidado de la salud sexual. Quiero un mensaje para una infografía familiar.”",
+                pares: "“Crea un guion de video de TikTok o reel que, con datos del PLANEA y adaptado a [PAIS], desmonte el mito de que ‘la prevención es cosa de mujeres’ y llame a los varones a usar anticonceptivos y a respetar el consentimiento.”"
+            },
+            5: { // Salud Mental
+                politicos: "“Extrae datos del PLANEA, de la OPS y UNFPA que vinculen salud mental, presión de grupo y embarazo adolescente en [PAIS]. Dame un mensaje contundente que posicione la salud mental como un determinante clave para la prevención, orientado a tomadores de decisión.”",
+                familias: "“¿Cómo pueden las familias de [PAIS] construir una red de apoyo segura para la salud mental de sus adolescentes? Busca en el Cerebro de Datos recomendaciones y tradúcelas en un carrusel educativo de 6 slides para Facebook.”",
+                pares: "“Identifica los principales factores de estrés y presión social que mencionan los documentos del PLANEA para adolescentes de 14 a 19 años en la región andina y [PAIS]. Convierte esa información en un quiz interactivo de Instagram que promueva la autoestima y el bienestar emocional.”"
+            },
+            6: { // Determinantes
+                politicos: "“Muestra, con datos desagregados del PLANEA, las tasas de embarazo adolescente en poblaciones rurales, indígenas y afrodescendientes comparadas con las urbanas en [PAIS]. Construye un argumento de equidad y justicia social para demandar políticas interculturales.”",
+                familias: "“Busca en el Cerebro de Datos cómo la cosmovisión y los saberes ancestrales de [PAIS] pueden dialogar con la prevención del embarazo adolescente. Redacta un mensaje para una charla comunitaria que respete la identidad cultural y promueva la ESI.”",
+                pares: "“Encuentra testimonios o datos cualitativos en el Cerebro de Datos sobre las barreras que enfrentan adolescentes indígenas y migrantes para acceder a servicios de SSR en [PAIS]. Diseña una historieta digital de 4 viñetas que visibilice esas realidades y las enfrente con empoderamiento.”"
+            },
+            7: { // Marco Legal
+                politicos: "“Resume el estatus legal de la interrupción del embarazo en adolescentes para [PAIS] según los documentos oficiales. Redacta un mensaje de incidencia que exija acceso seguro, gratuito y sin estigma, apegado a los derechos humanos y la evidencia en salud pública.”",
+                familias: "“Explica, con sensibilidad y respeto, qué dice la ley en [PAIS] sobre la interrupción del embarazo en menores de edad. Quiero un texto para un folleto digital que ayude a las familias a acompañar sin juicio.”",
+                pares: "“Genera un hilo de Twitter/Threads o un carrusel de Instagram que informe a adolescentes sobre las causales legales para interrumpir un embarazo en [PAIS], aclarando mitos y brindando rutas de acceso a servicios seguros. Utiliza un tono claro, valiente y sin tabúes.”"
+            }
+        };
+
+        // --- 2. BASE DE DATOS DEL GLOSARIO TÉCNICO ---
+        const glosarioDatabase = [
+            { term: "Interrupción del embarazo", desc: "Finalización de un embarazo de forma voluntaria o legal, según las causales que permite cada país (por ejemplo, riesgo para la salud, violación, inviabilidad fetal). No es lo mismo que un aborto inseguro o clandestino." },
+            { term: "Aborto inseguro", desc: "Interrupción del embarazo realizada por personas sin la capacitación necesaria o en condiciones sanitarias deficientes, lo cual pone en grave riesgo la vida y la salud." },
+            { term: "Ablación / Mutilación genital femenina", desc: "Práctica que consiste en cortar o dañar los genitales externos de una niña o mujer por razones no médicas. Es una violación de los derechos humanos y no tiene ningún beneficio para la salud." },
+            { term: "Anticoncepción de emergencia", desc: "Método anticonceptivo que se usa después de una relación sexual sin protección o cuando falló el método anticonceptivo habitual (por ejemplo, rotura de condón). No provoca un aborto; actúa impidiendo o retrasando la ovulación." },
+            { term: "Métodos anticonceptivos de larga duración", desc: "Anticonceptivos que protegen del embarazo por varios años sin necesidad de acordarse a diario (implante subdérmico, dispositivo intrauterino - DIU). Son seguros, reversibles y recomendados para adolescentes." },
+            { term: "Método postevento obstétrico", desc: "Anticonceptivo que se ofrece a una mujer inmediatamente después de un parto o una pérdida gestacional, para que pueda planificar si desea otro embarazo y cuándo." },
+            { term: "Educación Sexual Integral (ESI)", desc: "Enseñanza basada en derechos que aborda el cuerpo, las emociones, el consentimiento, la diversidad, el placer responsable y el proyecto de vida. No es solo hablar de relaciones sexuales; busca formar personas autónomas e informadas." },
+            { term: "Consentimiento", desc: "Acuerdo libre, voluntario y consciente entre personas para participar en cualquier actividad (sexual, médica, digital). Para que sea válido, no puede haber presión, engaño, ni diferencia de poder." },
+            { term: "Asentimiento informado", desc: "Manifestación de voluntad de un adolescente (14-17 años) para participar en una actividad, cuando la autorización legal final la da su padre, madre o tutor. Es diferente al consentimiento legal." },
+            { term: "Salvaguarda", desc: "Conjunto de medidas para proteger a niñas, niños y adolescentes de cualquier riesgo de daño, explotación o abuso durante las actividades (en este caso, el hackatón). Incluye un canal de denuncia." },
+            { term: "Prosumidor/a", desc: "Persona que no solo recibe información (consumidor), sino que también la produce y transforma (productor). En la hackatón, los adolescentes son “prosumidores” porque crean contenidos basados en datos oficiales." },
+            { term: "Derechos Sexuales y Reproductivos (DSDR)", desc: "Derecho de todas las personas a decidir sobre su cuerpo, su vida sexual y su reproducción sin discriminación, coerción ni violencia. Incluye acceder a información, métodos anticonceptivos y servicios de salud." },
+            { term: "Tasa de fecundidad específica", desc: "Número de nacimientos por cada 1,000 mujeres en un grupo de edad determinado (por ejemplo, 15-19 años). La tasa de 51.2 por mil significa que, de cada 1,000 de 15 a 19 años en la región andina, 51 han sido madres." },
+            { term: "Embarazo infantil", desc: "Embarazo que ocurre en niñas menores de 15 años. Se considera una forma de violencia sexual y una emergencia de derechos humanos; por eso el PLANEA exige “Cero Tolerancia”." },
+            { term: "Determinantes sociales", desc: "Condiciones en las que una persona nace, crece, vive y estudia que afectan su salud. Por ejemplo, la pobreza o vivir en una zona rural aumenta el riesgo de embarazo no planificado." },
+            { term: "Interseccionalidad", desc: "Herramienta para entender que una persona puede enfrentar varias formas de discriminación al mismo tiempo (por ejemplo, ser mujer, indígena y pobre). Esas discriminaciones se cruzan y crean barreras particulares." },
+            { term: "Corresponsabilidad", desc: "Idea de que la prevención del embarazo y el cuidado no son solo asunto de las mujeres; los varones, las familias, las comunidades y el Estado también deben participar activamente." },
+            { term: "Nuevas masculinidades", desc: "Formas de ser hombre basadas en el respeto, la igualdad, el cuidado y la expresión de emociones, en lugar de la violencia, el machismo o el control. También implican compartir la responsabilidad anticonceptiva." },
+            { term: "Servicios de salud amigables para adolescentes", desc: "Consultorios o espacios de salud donde los adolescentes reciben atención confidencial, sin juicio ni discriminación, y con profesionales capacitados en sus necesidades específicas." },
+            { term: "PLANEA", desc: "Sigla del Plan Andino de Prevención y Reducción del Embarazo en la Adolescencia 2025-2030. Es la hoja de ruta que los seis países andinos aprobaron para bajar las tasas de embarazo con enfoque de derechos." },
+            { term: "Cero Tolerancia", desc: "Principio del PLANEA que establece que ningún embarazo en niñas menores de 15 años es aceptable, porque es una violación de sus derechos humanos y, por tanto, debe prevenirse y sancionarse." },
+            { term: "Licencia Creative Commons (CC BY-NC 4.0)", desc: "Permiso que otorgan los creadores para que otras personas usen, compartan y adapten sus productos, siempre y cuando se dé crédito a los autores y no se usen con fines comerciales." },
+            { term: "Análisis de costo-beneficio", desc: "Método que compara lo que cuesta una política (por ejemplo, educación sexual) con lo que se ahorra o gana socialmente. Se usa para convencer a políticos de invertir." },
+            { term: "Revictimización", desc: "Volver a hacer daño a una persona que ya sufrió violencia a través de preguntas, comentarios o actitudes que la culpabilizan, la exponen o la hacen revivir la agresión. Siempre debe evitarse." },
+            { term: "Estigma", desc: "Marca social negativa que se pone sobre una persona o comportamiento (por ejemplo, ser madre adolescente). Genera discriminación; los productos de la hackatón deben combatirlo, no reproducirlo." }
+        ];
+
+        // --- 3. BASE DE DATOS DE LA GUÍA NARRATIVA (MENSAJES POR TEMÁTICA) ---
+        const narrativaDatabase = {
+            1: {
+                title: "Educación Sexual Integral (ESI) y Proyecto de Vida",
+                politicos: "Cada dólar invertido en ESI retorna hasta X en ahorros de salud y protección social. La ESI no es ideología: es una herramienta de derechos y desarrollo humano.",
+                familias: "La Educación Sexual Integral empieza en casa con confianza y respeto. Hablar de sexualidad ayuda a tus hijos a tomar decisiones informadas y a construir un proyecto de vida.",
+                pares: "Saber sobre tu cuerpo, el consentimiento y tus derechos es el primer paso para decidir tu futuro. La ESI te da el poder de escribir tu propia historia."
+            },
+            2: {
+                title: "Prevención de Violencias y Embarazo Infantil",
+                politicos: "El embarazo en menores de 15 años es violencia y una violación a los DD.HH. Exigimos tolerancia cero y servicios de protección efectivos, con presupuesto asignado.",
+                familias: "Si una niña o adolescente sufre violencia sexual, no la juzgues. Escucha, cree en ella y acompaña a activar las rutas de denuncia. La prevención empieza por creer.",
+                pares: "Ningún ‘secreto’ que te haga sentir incómodo/a está bien. Identifica las señales de abuso y busca ayuda sin miedo. Tu voz es tu mayor protección."
+            },
+            3: {
+                title: "Acceso y Calidad a los Servicios de SSR",
+                politicos: "Garantizar servicios amigables y gratuitos de salud sexual y reproductiva para adolescentes no es un gasto, es la inversión más rentable para el relevo generacional de nuestro país.",
+                familias: "Acompañar a tu hija/o a recibir orientación en salud sexual no es promover la actividad sexual, es proteger su salud y prevenir embarazos no planificados.",
+                pares: "Tienes derecho a acceder a métodos anticonceptivos sin discriminación y a consejería confidencial. Infórmate y elige lo que mejor se adapte a ti."
+            },
+            4: {
+                title: "Nuevas Masculinidades y Corresponsabilidad",
+                politicos: "Invertir en programas que involucren a varones en la prevención del embarazo y el cuidado reduce la violencia y construye sociedades más equitativas.",
+                familias: "Los hombres también son parte de la solución. Enseña a tus hijos varones a cuidar, respetar y ser corresponsables de su salud sexual y reproductiva.",
+                pares: "Ser hombre no es sinónimo de no cuidarse. La responsabilidad afectiva y anticonceptiva también es tuya. Rompe el machismo y sé un aliado."
+            },
+            5: {
+                title: "Salud Mental en la Adolescencia",
+                politicos: "Sin salud mental no hay salud sexual. Invertir en redes de apoyo y atención psicológica amigable previene embarazos no deseados y mejora el bienestar de la juventud.",
+                familias: "Escucha sin juzgar. La presión social y la baja autoestima pueden llevar a conductas de riesgo. Un hogar emocionalmente seguro previene.",
+                pares: "Tu bienestar emocional importa tanto como el físico. Si te sientes presionado/a, triste o confundido/a, busca una red de apoyo o un espacio amigable para hablar."
+            },
+            6: {
+                title: "Determinantes Sociales e Interculturalidad",
+                politicos: "Las adolescentes indígenas, rurales y afrodescendientes tienen hasta el triple de riesgo de embarazo. Las políticas deben ser interculturales y cerrar brechas.",
+                familias: "En nuestras comunidades andinas, la prevención debe dialogar con nuestra cultura y saberes. No es imponer, es proteger desde nuestra identidad.",
+                pares: "Ser indígena, afro o migrante no debería ser un obstáculo para acceder a información y servicios. Tus derechos valen igual, infórmate y exígelos."
+            },
+            7: {
+                title: "Marco Legal y Buenas Prácticas de Interrupción del Embarazo",
+                politicos: "La interrupción legal o voluntaria del embarazo debe ser accesible y segura para adolescentes, conforme a los marcos normativos nacionales. Es una cuestión de salud pública.",
+                familias: "Cuando una adolescente enfrenta un embarazo no deseado, necesita información clara y apoyo, no juicios. Conozcamos las leyes de nuestro país para acompañar sin miedo.",
+                pares: "Explora y conoce las causales legales de tu país. Nadie tiene derecho a obligarte a una maternidad forzada si la ley te respalda. Infórmate con discreción."
+            }
+        };
+
+        // --- 4. CONTROL DE PESTAÑAS (TABS) ---
+        function switchTab(tabId) {
+            // Ocultar todos los contenidos de pestaña
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.add('hidden');
+                content.classList.remove('block');
+            });
+            // Remover estilos activos de todos los botones de pestaña
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.className = "tab-btn px-4 py-2 rounded-lg text-xs font-bold transition-all text-slate-400 hover:text-white";
+            });
+
+            // Mostrar el seleccionado
+            const selectedContent = document.getElementById(`content-${tabId}`);
+            if (selectedContent) {
+                selectedContent.classList.remove('hidden');
+                selectedContent.classList.add('block');
+            }
+
+            // Aplicar estilo activo al botón seleccionado
+            const selectedBtn = document.getElementById(`tab-${tabId}`);
+            if (selectedBtn) {
+                selectedBtn.className = "tab-btn px-4 py-2 rounded-lg text-xs font-bold transition-all bg-brand-teal text-slate-950 shadow-sm";
+            }
+        }
+
+        // --- 5. GENERACIÓN DINÁMICA DE PROMPTS ---
+        function generatePrompt() {
+            const country = document.getElementById('prompt-country').value;
+            const themeId = document.getElementById('prompt-theme').value;
+            const audience = document.getElementById('prompt-audience').value;
+
+            // Conseguir plantilla de prompt de la base de datos
+            let promptText = promptsDatabase[themeId][audience];
+            
+            // Reemplazar la variable del país dinámicamente
+            promptText = promptText.replace(/colocar el pais/g, country);
+            promptText = promptText.replace(/colocar el país/g, country);
+            promptText = promptText.replace(/colocar pais/g, country);
+            promptText = promptText.replace(/colocar el país/g, country);
+            promptText = promptText.replace(/\[PAIS\]/g, country);
+
+            // Mostrar resultado con formato limpio
+            document.getElementById('prompt-output').textContent = promptText;
+        }
+
+        // Copiar Prompt al Portapapeles
+        function copyGeneratedPrompt() {
+            const textToCopy = document.getElementById('prompt-output').textContent;
+            
+            // Creación de elemento temporal para copiar confiablemente en navegadores iFrame
+            const el = document.createElement('textarea');
+            el.value = textToCopy;
+            document.body.appendChild(el);
+            el.select();
+            document.execCommand('copy');
+            document.body.removeChild(el);
+
+            showToast("🎯 ¡Prompt optimizado copiado al portapapeles!");
+        }
+
+        // --- 6. FILTRADO DE CRITERIOS TÉCNICOS ---
+        function filterCriteria() {
+            const query = document.getElementById('search-criteria').value.toLowerCase();
+            const rows = document.querySelectorAll('.criteria-item');
+
+            rows.forEach(row => {
+                const text = row.textContent.toLowerCase();
+                if (text.includes(query)) {
+                    row.style.display = "";
+                } else {
+                    row.style.display = "none";
+                }
+            });
+        }
+
+        // --- 7. GUÍA NARRATIVA (TABS SECUNDARIOS Y RENDERIZADO) ---
+        function switchNarrativeTheme(themeId) {
+            // Desmarcar todos los botones secundarios de la narrativa
+            document.querySelectorAll('.narrative-tab-btn').forEach(btn => {
+                btn.className = "narrative-tab-btn py-2 px-1 rounded-lg text-[10px] font-bold border transition-all bg-slate-900 text-slate-400 border-slate-800 hover:text-white";
+            });
+
+            // Marcar activo
+            const activeBtn = document.getElementById(`narrative-t${themeId}`);
+            if (activeBtn) {
+                activeBtn.className = "narrative-tab-btn py-2 px-1 rounded-lg text-[10px] font-bold border transition-all bg-brand-purple text-white border-brand-purple";
+            }
+
+            // Renderizar tarjetas de mensajes
+            renderNarrativeMessages(themeId);
+        }
+
+        function renderNarrativeMessages(themeId) {
+            const container = document.getElementById('narrative-cards-container');
+            const data = narrativaDatabase[themeId];
+
+            if (!data) return;
+
+            container.innerHTML = `
+                <!-- Tarjeta Políticos -->
+                <div class="p-5 rounded-2xl bg-slate-900 border border-slate-800 flex flex-col justify-between hover:border-blue-500/50 transition-all duration-300">
+                    <div>
+                        <div class="flex items-center gap-2 mb-3 text-blue-400 text-xs font-bold uppercase tracking-wider">
+                            <i class="fa-solid fa-building-columns text-sm"></i> Para Políticos (Incidencia)
+                        </div>
+                        <h6 class="text-slate-200 font-bold text-sm mb-2">${data.title}</h6>
+                        <p class="text-xs text-slate-300 leading-relaxed italic">"${data.politicos}"</p>
+                    </div>
+                    <button onclick="copyMessageText(\`Para Políticos: ${data.politicos.replace(/'/g, "\\'")}\`)" class="mt-4 w-full py-1.5 rounded-lg bg-slate-800 hover:bg-slate-750 text-[10px] font-bold text-slate-300 transition-all flex items-center justify-center gap-1">
+                        <i class="fa-solid fa-copy"></i> Copiar Mensaje
+                    </button>
+                </div>
+
+                <!-- Tarjeta Familias -->
+                <div class="p-5 rounded-2xl bg-slate-900 border border-slate-800 flex flex-col justify-between hover:border-green-500/50 transition-all duration-300">
+                    <div>
+                        <div class="flex items-center gap-2 mb-3 text-green-400 text-xs font-bold uppercase tracking-wider">
+                            <i class="fa-solid fa-house-chimney text-sm"></i> Para Familias (Prevención)
+                        </div>
+                        <h6 class="text-slate-200 font-bold text-sm mb-2">${data.title}</h6>
+                        <p class="text-xs text-slate-300 leading-relaxed italic">"${data.familias}"</p>
+                    </div>
+                    <button onclick="copyMessageText(\`Para Familias: ${data.familias.replace(/'/g, "\\'")}\`)" class="mt-4 w-full py-1.5 rounded-lg bg-slate-800 hover:bg-slate-750 text-[10px] font-bold text-slate-300 transition-all flex items-center justify-center gap-1">
+                        <i class="fa-solid fa-copy"></i> Copiar Mensaje
+                    </button>
+                </div>
+
+                <!-- Tarjeta Pares -->
+                <div class="p-5 rounded-2xl bg-slate-900 border border-slate-800 flex flex-col justify-between hover:border-yellow-500/50 transition-all duration-300">
+                    <div>
+                        <div class="flex items-center gap-2 mb-3 text-yellow-500 text-xs font-bold uppercase tracking-wider">
+                            <i class="fa-solid fa-user-group text-sm"></i> Para Pares (Autonomía / Jóvenes)
+                        </div>
+                        <h6 class="text-slate-200 font-bold text-sm mb-2">${data.title}</h6>
+                        <p class="text-xs text-slate-300 leading-relaxed italic">"${data.pares}"</p>
+                    </div>
+                    <button onclick="copyMessageText(\`Para Pares: ${data.pares.replace(/'/g, "\\'")}\`)" class="mt-4 w-full py-1.5 rounded-lg bg-slate-800 hover:bg-slate-750 text-[10px] font-bold text-slate-300 transition-all flex items-center justify-center gap-1">
+                        <i class="fa-solid fa-copy"></i> Copiar Mensaje
+                    </button>
+                </div>
+            `;
+        }
+
+        // --- 8. GLOSARIO INTERACTIVO ---
+        function renderGlosario() {
+            const container = document.getElementById('glosario-container');
+            container.innerHTML = "";
+
+            glosarioDatabase.forEach(item => {
+                const card = document.createElement('div');
+                card.className = "glosario-card p-4 rounded-xl bg-slate-900 border border-slate-800 hover:border-brand-teal/40 transition-all duration-300 flex flex-col justify-between";
+                card.innerHTML = `
+                    <div>
+                        <span class="inline-block px-2 py-0.5 rounded bg-slate-800 text-[9px] font-bold text-brand-teal uppercase tracking-wider mb-2">Definición de Soporte</span>
+                        <h6 class="font-bold text-sm text-slate-200 mb-1.5">${item.term}</h6>
+                        <p class="text-xs text-slate-400 leading-relaxed">${item.desc}</p>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function filterGlosario() {
+            const query = document.getElementById('search-glosario').value.toLowerCase();
+            const cards = document.querySelectorAll('.glosario-card');
+
+            cards.forEach(card => {
+                const text = card.textContent.toLowerCase();
+                if (text.includes(query)) {
+                    card.style.display = "";
+                } else {
+                    card.style.display = "none";
+                }
+            });
+        }
+
+        // --- 9. AUXILIAR DE PORTAPAPELES Y MENSAJES TOAST ---
+        function copyMessageText(text) {
+            const el = document.createElement('textarea');
+            el.value = text;
+            document.body.appendChild(el);
+            el.select();
+            document.execCommand('copy');
+            document.body.removeChild(el);
+
+            showToast("💬 ¡Mensaje segmentado copiado al portapapeles!");
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toast-message');
+            toastMsg.textContent = message;
+
+            // Mostrar Toast
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+
+            // Ocultar tras 3 segundos
+            setTimeout(() => {
+                toast.classList.remove('translate-y-0', 'opacity-100');
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+
+        // --- 10. INICIALIZADOR GLOBAL ONLOAD ---
+        window.onload = function() {
+            // Inicializar prompt por defecto
+            generatePrompt();
+            // Cargar pestaña por defecto de narrativa
+            switchNarrativeTheme(1);
+            // Renderizar todo el glosario
+            renderGlosario();
+        }
+    </script>
+</body>
+</html>
